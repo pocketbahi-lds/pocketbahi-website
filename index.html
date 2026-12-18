@@ -1,25 +1,26 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PocketBahi™ - अपना हिसाब, हमेशा साथ | 100% ऑफलाइन डिजिटल बहीखाता</title>
-  <meta name="description" content="भारत का अपना 100% सुरक्षित और ऑफलाइन डिजिटल बहीखाता ऐप। दुकान, घर, खेती, दूध, किराया व सभी लेन-देन अब आपकी जेब में।">
+  <title>PocketBahi™ — 100% Offline Digital Ledger & Bahi Khata Suite</title>
+  <meta name="description" content="India's leading 100% offline, privacy-first digital ledger app. Manage customer credit, household budgets, shop galla, dairy, and farm accounts with zero cloud tracking.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #050407;
-      --card-bg: rgba(19, 14, 23, 0.75);
+      --bg-dark: #040407;
+      --card-bg: rgba(18, 14, 23, 0.82);
       --card-border: rgba(229, 169, 60, 0.25);
       --gold-primary: #E5A93C;
       --gold-light: #FFD54F;
       --gold-dark: #B8860B;
       --text-main: #FFFFFF;
-      --text-muted: #A09BA6;
-      --green: #00E676;
-      --red: #FF2A3A;
+      --text-muted: #9E9AA6;
+      --accent-green: #00E676;
+      --accent-red: #FF2A3A;
+      --accent-blue: #29B6F6;
     }
     * {
       margin: 0;
@@ -33,17 +34,14 @@
       overflow-x: hidden;
       line-height: 1.6;
     }
-    .hindi {
-      font-family: 'Tiro Devanagari Hindi', serif;
-    }
     .ambient-glow {
       position: fixed;
-      top: 0;
+      top: -120px;
       left: 50%;
       transform: translateX(-50%);
-      width: 1000px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(229, 169, 60, 0.12) 0%, rgba(255, 42, 58, 0.05) 40%, transparent 70%);
+      width: 1200px;
+      height: 750px;
+      background: radial-gradient(circle, rgba(229, 169, 60, 0.14) 0%, rgba(255, 42, 58, 0.04) 45%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -51,13 +49,13 @@
       position: sticky;
       top: 0;
       backdrop-filter: blur(25px);
-      background: rgba(5, 4, 7, 0.85);
+      background: rgba(4, 4, 7, 0.88);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       z-index: 100;
-      padding: 14px 20px;
+      padding: 14px 24px;
     }
     .nav-container {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -66,126 +64,150 @@
     .logo-box {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
     }
-    .logo-badge {
-      width: 38px;
-      height: 38px;
+    .logo-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      object-fit: cover;
+      box-shadow: 0 4px 15px rgba(229, 169, 60, 0.45);
+      border: 1px solid rgba(255, 213, 79, 0.6);
+    }
+    .logo-badge-fallback {
+      width: 42px;
+      height: 42px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
-      border-radius: 10px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 15px rgba(229, 169, 60, 0.35);
       font-weight: 900;
       color: #000;
-      font-size: 18px;
+      font-size: 19px;
+      box-shadow: 0 4px 15px rgba(229, 169, 60, 0.35);
     }
     .logo-text {
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 21px;
+      font-weight: 900;
       color: var(--gold-light);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    .nav-links a:hover {
+      color: var(--gold-light);
     }
     .nav-btn {
       background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
       color: #000;
-      padding: 9px 18px;
-      border-radius: 20px;
-      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 24px;
+      font-weight: 800;
       text-decoration: none;
       font-size: 13.5px;
+      box-shadow: 0 4px 15px rgba(229, 169, 60, 0.3);
       transition: all 0.3s ease;
-      box-shadow: 0 4px 12px rgba(229, 169, 60, 0.25);
     }
     .nav-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(229, 169, 60, 0.45);
+      box-shadow: 0 8px 25px rgba(229, 169, 60, 0.5);
     }
     .hero {
       position: relative;
       z-index: 1;
-      max-width: 1000px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 60px 20px 40px;
-      text-align: center;
+      padding: 65px 24px 45px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 40px;
     }
     .pill-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
+      gap: 8px;
+      padding: 7px 16px;
       background: rgba(229, 169, 60, 0.12);
       border: 1px solid rgba(229, 169, 60, 0.4);
       border-radius: 30px;
       color: var(--gold-light);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     .hero h1 {
-      font-size: 42px;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 18px;
-      background: linear-gradient(180deg, #FFFFFF 30%, #D4AF37 100%);
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #FFFFFF 35%, #E5A93C 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero p {
       font-size: 17px;
       color: var(--text-muted);
-      max-width: 680px;
-      margin: 0 auto 30px;
+      margin-bottom: 30px;
+      max-width: 530px;
     }
     .cta-group {
       display: flex;
-      justify-content: center;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 35px;
+      margin-bottom: 32px;
     }
-    .btn-primary {
+    .btn-gold {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
       color: #000;
       padding: 14px 28px;
-      border-radius: 12px;
+      border-radius: 14px;
       font-weight: 800;
-      font-size: 15.5px;
-      text-decoration: none;
-      box-shadow: 0 8px 25px rgba(229, 169, 60, 0.35);
-      transition: all 0.3s ease;
-    }
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(229, 169, 60, 0.5);
-    }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #FFF;
-      padding: 14px 24px;
-      border-radius: 12px;
-      font-weight: 700;
       font-size: 15px;
       text-decoration: none;
+      box-shadow: 0 10px 28px rgba(229, 169, 60, 0.35);
       transition: all 0.3s ease;
     }
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(229, 169, 60, 0.5);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFF;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
       border-color: var(--gold-light);
     }
     .trust-strip {
       display: flex;
-      justify-content: center;
-      gap: 24px;
+      gap: 22px;
       flex-wrap: wrap;
       color: var(--text-muted);
       font-size: 13px;
@@ -194,142 +216,304 @@
     .trust-item {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
+
+    /* 3D Smartphone Frame */
+    .phone-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .phone-mockup {
+      width: 290px;
+      height: 590px;
+      background: #000;
+      border-radius: 46px;
+      padding: 10px;
+      box-shadow: 
+        0 0 0 2px rgba(229, 169, 60, 0.45),
+        0 25px 60px -15px rgba(0, 0, 0, 0.95),
+        0 0 50px rgba(229, 169, 60, 0.22);
+      position: relative;
+      overflow: hidden;
+      transform: perspective(1000px) rotateY(-6deg) rotateX(4deg);
+      transition: transform 0.5s ease;
+    }
+    .phone-mockup:hover {
+      transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+    }
+    .phone-notch {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 18px;
+      background: #000;
+      border-radius: 12px;
+      z-index: 10;
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #150E18 0%, #040407 100%);
+      border-radius: 36px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Showcase Grid */
+    .showcase-section {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 70px auto 0;
+      padding: 0 24px;
+    }
+    .showcase-slider {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .showcase-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .showcase-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-light);
+      box-shadow: 0 16px 40px rgba(229, 169, 60, 0.2);
+    }
+    .phone-preview-box {
+      width: 100%;
+      height: 480px;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 12px;
+    }
+    .phone-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .showcase-card h4 {
+      font-size: 16px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+      font-weight: 800;
+    }
+    .showcase-card p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Features Grid */
     .section-title {
       text-align: center;
-      margin: 60px 0 35px;
+      margin: 80px 0 40px;
       position: relative;
       z-index: 1;
     }
     .section-title h2 {
-      font-size: 30px;
-      font-weight: 800;
+      font-size: 34px;
+      font-weight: 900;
       color: var(--gold-light);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .section-title p {
       color: var(--text-muted);
-      font-size: 14.5px;
+      font-size: 15px;
     }
     .features-grid {
       position: relative;
       z-index: 1;
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 20px;
     }
     .glass-card {
       background: var(--card-bg);
       backdrop-filter: blur(25px);
       border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 22px;
+      border-radius: 18px;
+      padding: 24px;
       transition: all 0.3s ease;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
     }
     .glass-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       border-color: var(--gold-light);
-      box-shadow: 0 15px 35px rgba(229, 169, 60, 0.15);
+      box-shadow: 0 16px 40px rgba(229, 169, 60, 0.16);
     }
     .card-icon {
-      font-size: 32px;
+      font-size: 34px;
       margin-bottom: 12px;
       display: inline-block;
     }
     .glass-card h3 {
       font-size: 17.5px;
       color: #FFF;
-      margin-bottom: 6px;
-      font-weight: 700;
+      margin-bottom: 8px;
+      font-weight: 800;
     }
     .glass-card p {
       font-size: 13px;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
+
+    /* Why Offline */
     .why-offline {
       position: relative;
       z-index: 1;
-      max-width: 900px;
-      margin: 70px auto 40px;
-      padding: 32px;
-      background: linear-gradient(135deg, rgba(229, 169, 60, 0.08), rgba(0, 230, 118, 0.04));
-      border: 1px solid rgba(229, 169, 60, 0.35);
-      border-radius: 20px;
+      max-width: 960px;
+      margin: 80px auto 40px;
+      padding: 38px;
+      background: linear-gradient(135deg, rgba(229, 169, 60, 0.10), rgba(0, 230, 118, 0.04));
+      border: 1px solid rgba(229, 169, 60, 0.4);
+      border-radius: 22px;
       text-align: center;
     }
     .why-offline h3 {
-      font-size: 24px;
+      font-size: 26px;
       color: var(--gold-light);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       font-weight: 800;
     }
     .why-offline p {
-      color: #DDD;
-      font-size: 14.5px;
-      max-width: 720px;
+      color: #E2E0E6;
+      font-size: 15px;
+      max-width: 760px;
       margin: 0 auto;
+      line-height: 1.65;
     }
+
+    /* Acquisition Box */
+    .acquisition-box {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 30px auto 50px;
+      padding: 32px;
+      background: rgba(18, 14, 23, 0.95);
+      border: 1px dashed rgba(229, 169, 60, 0.5);
+      border-radius: 20px;
+      text-align: center;
+    }
+    .acquisition-box h4 {
+      font-size: 18px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+    .acquisition-box p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .acquisition-box a {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+      color: #000;
+      padding: 10px 24px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+
+    /* Privacy Policy */
     .privacy-section {
       position: relative;
       z-index: 1;
-      max-width: 900px;
-      margin: 50px auto 30px;
-      padding: 30px;
-      background: rgba(18, 14, 22, 0.9);
+      max-width: 960px;
+      margin: 40px auto 30px;
+      padding: 34px;
+      background: rgba(18, 14, 23, 0.95);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
+      border-radius: 20px;
     }
     .privacy-section h3 {
       color: var(--gold-light);
-      font-size: 20px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-size: 22px;
+      margin-bottom: 16px;
+      font-weight: 800;
     }
     .privacy-section p {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--text-muted);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
     .privacy-list {
       list-style: none;
-      margin-top: 10px;
+      margin-top: 12px;
     }
     .privacy-list li {
-      font-size: 13px;
+      font-size: 13.5px;
       color: #EEE;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
     }
+
     footer {
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 30px 20px;
+      padding: 36px 24px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 12.5px;
+      font-size: 13px;
       position: relative;
       z-index: 1;
-      margin-top: 50px;
+      margin-top: 60px;
     }
     footer a {
       color: var(--gold-light);
       text-decoration: none;
     }
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 30px; }
-      .hero p { font-size: 15px; }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 40px;
+      }
+      .hero p { margin: 0 auto 30px; }
+      .cta-group { justify-content: center; }
+      .trust-strip { justify-content: center; }
+      .phone-container { margin-top: 20px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 33px; }
       .features-grid { grid-template-columns: 1fr; }
-      .why-offline { padding: 22px; margin: 40px 16px; }
-      .privacy-section { margin: 30px 16px; padding: 20px; }
+      .showcase-slider { grid-template-columns: 1fr; }
+      .why-offline { padding: 24px; margin: 40px 16px; }
+      .privacy-section { margin: 30px 16px; padding: 22px; }
     }
   </style>
 </head>
@@ -340,116 +524,204 @@
   <header>
     <div class="nav-container">
       <a href="#" class="logo-box">
-        <div class="logo-badge">PB</div>
+        <img src="logo.png.jpg" alt="PocketBahi Logo" class="logo-img" onerror="this.src='logo.png';">
         <span class="logo-text">PocketBahi™</span>
       </a>
-      <a href="#download" class="nav-btn">ऐप डाउनलोड करें 📲</a>
+      <div class="nav-links">
+        <a href="#showcase">Live App Showcase</a>
+        <a href="#ledgers">8 Core Ledgers</a>
+        <a href="#why-offline">Privacy Guarantee</a>
+        <a href="#privacy">Privacy Policy</a>
+      </div>
+      <a href="#download" class="nav-btn">Get App 📲</a>
     </div>
   </header>
 
   <main>
+    <!-- HERO SECTION -->
     <section class="hero">
-      <div class="pill-badge">
-        <span>🇮🇳</span> भारत का अपना 100% सुरक्षित बहीखाता
-      </div>
-      <h1 class="hindi">अपना हिसाब, हमेशा साथ</h1>
-      <p class="hindi">
-        पुरानी डायरी, कॉपी और पन्नों को भूल जाइए! दुकान, घर, खेती, दूध, किराया व सभी दैनिक लेन-देन का हिसाब अब बिना इंटरनेट आपकी जेब में।
-      </p>
+      <div>
+        <div class="pill-badge">
+          <span>🔒</span> 100% Offline • Zero Cloud Surveillance
+        </div>
+        <h1>Your Entire Business & Personal Ledger. Offline in Your Pocket.</h1>
+        <p>
+          PocketBahi replaces cluttered paper notebooks, complex accounting software, and intrusive cloud registers. Designed in a bespoke 3D Gold Brass aesthetic with 8 commercial ledgers.
+        </p>
 
-      <div class="cta-group" id="download">
-        <a href="mailto:pocketbahi@gmail.com?subject=Download%20PocketBahi%20APK" class="btn-primary">
-          <span>📥</span> डायरेक्ट APK डाउनलोड
-        </a>
-        <a href="https://play.google.com" target="_blank" class="btn-secondary">
-          <span>▶</span> Google Play Store (जल्द आ रहा है)
-        </a>
+        <div class="cta-group" id="download">
+          <a href="mailto:pocketbahi@gmail.com?subject=Inquiry%20/%20APK%20Download%20PocketBahi" class="btn-gold">
+            <span>📥</span> Direct APK Download
+          </a>
+          <a href="https://play.google.com" target="_blank" class="btn-outline">
+            <span>▶</span> Google Play Store (Coming Soon)
+          </a>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item"><span>🛡️</span> Zero Data Tracking</div>
+          <div class="trust-item"><span>⚡</span> 1-Click WhatsApp PDF</div>
+          <div class="trust-item"><span>🇮🇳</span> Proudly Made in India</div>
+        </div>
       </div>
 
-      <div class="trust-strip">
-        <div class="trust-item"><span>🔒</span> 100% ऑफ़लाइन सुरक्षित</div>
-        <div class="trust-item"><span>⚡</span> एक-क्लिक WhatsApp PDF</div>
-        <div class="trust-item"><span>🇮🇳</span> मेड इन इंडिया</div>
+      <!-- 3D Smartphone Live Mockup Frame -->
+      <div class="phone-container">
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <img src="screen1.png.jpg" alt="PocketBahi App Home Screen" onerror="this.src='screen1.png';">
+          </div>
+        </div>
       </div>
     </section>
 
-    <div class="why-offline">
-      <h3 class="hindi">🛡️ आपका डेटा केवल आपके मोबाइल में!</h3>
-      <p class="hindi">
-        PocketBahi किसी बाहरी सर्वर पर आपका व्यक्तिगत या वित्तीय डेटा स्टोर नहीं करता। न सर्वर धीमा होने का झंझट, न इंटरनेट का इंतज़ार और न डेटा लीक का ख़तरा। पूर्ण गोपनीयता और सर्वोच्च गति!
+    <!-- LIVE APP SCREENSHOTS SHOWCASE -->
+    <section class="showcase-section" id="showcase">
+      <div class="section-title">
+        <h2>Visual App Showcase & Live Features 📱</h2>
+        <p>A peek inside India's most luxurious 3D Gold Brass digital ledger suite</p>
+      </div>
+
+      <div class="showcase-slider">
+        <!-- 1. Shop, Galla & Invoicing -->
+        <div class="showcase-card">
+          <div class="phone-preview-box">
+            <img src="screen2.png.jpg" alt="Shop & Cash Drawer" onerror="this.src='screen2.png';">
+          </div>
+          <h4>Store & Cash Drawer (गल्ला)</h4>
+          <p>Real-time cash in hand, QR/online bank sales, stock, and sequential billing.</p>
+        </div>
+
+        <!-- 2. Customer Ledger / Udhar -->
+        <div class="showcase-card">
+          <div class="phone-preview-box">
+            <img src="screen3.png.jpg" alt="Customer Ledger & Udhar" onerror="this.src='screen3.png';">
+          </div>
+          <h4>Customer Ledger (उधार खाता)</h4>
+          <p>Instant 'You\'ll Get' vs 'You\'ll Give' debit-credit ledger with interest calculation.</p>
+        </div>
+
+        <!-- 3. Household Budget -->
+        <div class="showcase-card">
+          <div class="phone-preview-box">
+            <img src="screen4.png.jpg" alt="Household Budget & Analytics" onerror="this.src='screen4.png';">
+          </div>
+          <h4>Household Budget & Trends</h4>
+          <p>Category expense donut chart, family savings ratio, and 6-month visual trends.</p>
+        </div>
+
+        <!-- 4. Milk Dairy Ledger -->
+        <div class="showcase-card">
+          <div class="phone-preview-box">
+            <img src="screen5.png.jpg" alt="Milk Dairy Ledger" onerror="this.src='screen5.png';">
+          </div>
+          <h4>Dairy Register & Slips</h4>
+          <p>Morning/evening shifts, automated FAT/SNF rate formula, and instant receipt sharing.</p>
+        </div>
+
+        <!-- 5. Krishi Bahi -->
+        <div class="showcase-card">
+          <div class="phone-preview-box">
+            <img src="screen6.png.jpg" alt="Krishi Farm Ledger" onerror="this.src='screen6.png';">
+          </div>
+          <h4>Krishi Bahi (कृषि खाता)</h4>
+          <p>Harvest input costs (seeds, fertilizer, labor) vs mandi yield sales to track true profit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why 100% Offline Section -->
+    <div class="why-offline" id="why-offline">
+      <h3>🛡️ Why 100% Offline-First? Total Privacy Guarantee.</h3>
+      <p>
+        Unlike cloud-only accounting apps that upload your sensitive credit ledgers and transactions to third-party marketing servers, PocketBahi keeps 100% of your records strictly on your physical phone hardware (AES-256 encrypted Hive DB). Zero server downtime, zero internet lag, and zero corporate surveillance.
       </p>
     </div>
 
-    <section class="section-title">
-      <h2 class="hindi">8 मुख्य बहियाँ — एक ही ऐप में ✨</h2>
-      <p class="hindi">हर भारतीय परिवार, किसान और व्यापारी की ज़रूरत के अनुसार तैयार</p>
+    <!-- 8 Core Ledgers Section -->
+    <section class="section-title" id="ledgers">
+      <h2>8 Dedicated Commercial Ledgers ✨</h2>
+      <p>Engineered for Indian merchants, farmers, dairy collectors, and families</p>
     </section>
 
     <div class="features-grid">
       <div class="glass-card">
         <span class="card-icon">🤝</span>
-        <h3 class="hindi">उधार लेन-देन (लेजर)</h3>
-        <p class="hindi">'आपको मिलेंगे' vs 'आप देंगे' का साफ़ हिसाब। ग्राहक व सप्लायर का ब्याज दर समेत पक्का खाता।</p>
+        <h3>Customer Credit (Udhar Khata)</h3>
+        <p>Real-time 'You'll Get' vs 'You'll Give' ledgers with interest audit, reminder slips, and settled customer accounts.</p>
       </div>
 
       <div class="glass-card">
         <span class="card-icon">🏪</span>
-        <h3 class="hindi">दुकान व व्यापार</h3>
-        <p class="hindi">दुकान का सामान (स्टॉक), पक्का इनवॉइस बिल बनाना और आज के गल्ले (रोकड़) का लाइव मिलान।</p>
+        <h3>Shop, Galla & Invoicing</h3>
+        <p>Live inventory tracking, Cash in Hand (Galla drawer), GST/Non-GST tax invoices, and wholesale supplier links.</p>
       </div>
 
       <div class="glass-card">
         <span class="card-icon">🏠</span>
-        <h3 class="hindi">घरेलू बजट</h3>
-        <p class="hindi">घर-परिवार की कुल आमदनी, महीने के सभी खर्चे, बचत दर और पिछले 6 माह का सुंदर ग्राफ़।</p>
+        <h3>Household Budget</h3>
+        <p>Complete family income audit, categorized expenses, monthly net savings ratio, and 6-month visual trend charts.</p>
       </div>
 
       <div class="glass-card">
         <span class="card-icon">🚜</span>
-        <h3 class="hindi">कृषि बही (खेती-बाड़ी)</h3>
-        <p class="hindi">फसल लागत (खाद, बीज, जुताई, मजदूरी) vs मंडी उपज बिक्री और खेती का वास्तविक शुद्ध मुनाफा।</p>
+        <h3>Krishi Bahi (Farm Ledger)</h3>
+        <p>Track harvest inputs (seeds, fertilizer, tractor labor) vs mandi yield sales to discover your true net agricultural profit.</p>
       </div>
 
       <div class="glass-card">
         <span class="card-icon">🥛</span>
-        <h3 class="hindi">दूध डेयरी डायरी</h3>
-        <p class="hindi">सुबह-शाम का दूध (लीटर), FAT व SNF के भाव से ऑटो-रेट कैलकुलेशन और तुरंत WhatsApp पर्ची।</p>
+        <h3>Milk Dairy Ledger</h3>
+        <p>Morning & evening shifts, automatic FAT & SNF rate calculations, Cow vs Buffalo milk tags, and instant WhatsApp slips.</p>
       </div>
 
       <div class="glass-card">
         <span class="card-icon">🏢</span>
-        <h3 class="hindi">किराया डायरी (Rent)</h3>
-        <p class="hindi">मकान, फ्लैट व दुकान का किराया लेना या देना, बिजली मीटर रीडिंग व सिक्योरिटी डिपॉजिट का हिसाब।</p>
+        <h3>Property Rent Diary</h3>
+        <p>Houses, flats, rooms & commercial shops. Audit tenant security deposits, electric meter units, and monthly rent dues.</p>
       </div>
 
       <div class="glass-card">
         <span class="card-icon">💌</span>
-        <h3 class="hindi">मांगलिक बही (शगुन)</h3>
-        <p class="hindi">शादी-ब्याह के शुभ व्यवहार और शोक सहयोग की डिजिटल लाल डायरी। पुराना लेन-देन एक नज़र में।</p>
+        <h3>Shagun Bahi (Vyavahar)</h3>
+        <p>Authentic digital red-book ledger for wedding gift amounts and social contributions with historical counter-records.</p>
       </div>
 
       <div class="glass-card">
         <span class="card-icon">📝</span>
-        <h3 class="hindi">डिजिटल नोटबुक</h3>
-        <p class="hindi">सप्लायर को भेजने वाली ऑर्डर पर्ची, रोज़ का सफ़र व फुटकर जेब खर्च और व्यक्तिगत रफ़ डायरी।</p>
+        <h3>Smart Pocket Notebook</h3>
+        <p>Procurement checklist with direct WhatsApp memo export, daily petty travel expense tracker, and quick notes.</p>
       </div>
     </div>
 
+    <!-- Acquisition & Commercial Inquiry Box -->
+    <div class="acquisition-box">
+      <h4>💼 Startup Asset & Technology Acquisition</h4>
+      <p>
+        The complete PocketBahi intellectual property — including the Flutter codebase (8 modules), the brand, and the premium domain <strong>PocketBahi.com</strong> — is available for licensing or acquisition.
+      </p>
+      <a href="mailto:pocketbahi@gmail.com?subject=Inquiry%20regarding%20PocketBahi.com%20Acquisition">Inquire for Acquisition ➔</a>
+    </div>
+
+    <!-- Official Privacy Policy (Google Play Compliant) -->
     <section class="privacy-section" id="privacy">
-      <h3 class="hindi">📜 आधिकारिक प्राइवेसी पॉलिसी (Privacy Policy)</h3>
-      <p><strong>PocketBahi</strong> is strictly an offline-first digital ledger application. We deeply value and respect your privacy:</p>
+      <h3>📜 Official Privacy Policy & Commitment</h3>
+      <p>
+        <strong>PocketBahi™</strong> is strictly an offline-first bookkeeping and commercial utility. We operate under a transparent zero-knowledge privacy architecture:
+      </p>
       <ul class="privacy-list">
-        <li><strong>• No External Server Storage:</strong> All your financial accounts, customer ledgers, and transactions remain strictly stored on your own physical mobile device. We do not transmit, sell, or view your data.</li>
-        <li><strong>• Permissions:</strong> We only request minimal Storage/Media permissions strictly needed to export PDF invoices, receipts, and offline backup files.</li>
-        <li><strong>• Data Security:</strong> You have full control over your records. You can safely create encrypted offline backups or share statements directly to WhatsApp.</li>
-        <li><strong>• Official Contact:</strong> For any privacy inquiries or support, email us directly at <a href="mailto:pocketbahi@gmail.com" style="color: var(--gold-light);">pocketbahi@gmail.com</a>.</li>
+        <li><strong>• 100% Local Hardware Storage:</strong> All customer ledgers, transaction records, cattle data, and personal expenses remain strictly on your physical device via local encrypted Hive databases. We do not transmit or sell your financial data.</li>
+        <li><strong>• Minimal Device Permissions:</strong> We only request storage permissions strictly necessary to export PDF receipts and generate offline backup archives.</li>
+        <li><strong>• Zero Third-Party Surveillance:</strong> PocketBahi does not distribute your bookkeeping records to advertising networks, data brokers, or credit bureaus.</li>
+        <li><strong>• Developer & Legal Inquiries:</strong> Contact our official developer desk directly at <a href="mailto:pocketbahi@gmail.com" style="color:var(--gold-light);">pocketbahi@gmail.com</a>.</li>
       </ul>
     </section>
   </main>
 
   <footer>
-    <p>PocketBahi™ • Apna Hisab, Hamesha Saath • Made with ❤️ in India</p>
-    <p style="margin-top: 6px;">संपर्क: <a href="mailto:pocketbahi@gmail.com">pocketbahi@gmail.com</a> | सर्वाधिकार सुरक्षित © 2026</p>
+    <p>PocketBahi™ • Apna Hisab, Hamesha Saath • 100% Offline Digital Ledger Suite</p>
+    <p style="margin-top: 8px;">Official Desk: <a href="mailto:pocketbahi@gmail.com">pocketbahi@gmail.com</a> | Copyright © 2026 PocketBahi. All rights reserved.</p>
   </footer>
 
 </body>
