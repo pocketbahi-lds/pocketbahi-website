@@ -11,13 +11,13 @@
   <style>
     :root {
       --bg-dark: #040407;
-      --card-bg: rgba(18, 14, 23, 0.82);
-      --card-border: rgba(229, 169, 60, 0.25);
+      --card-bg: rgba(18, 14, 23, 0.85);
+      --card-border: rgba(229, 169, 60, 0.28);
       --gold-primary: #E5A93C;
       --gold-light: #FFD54F;
       --gold-dark: #B8860B;
       --text-main: #FFFFFF;
-      --text-muted: #9E9AA6;
+      --text-muted: #A39FA9;
       --accent-green: #00E676;
       --accent-red: #FF2A3A;
       --accent-blue: #29B6F6;
@@ -49,7 +49,7 @@
       position: sticky;
       top: 0;
       backdrop-filter: blur(25px);
-      background: rgba(4, 4, 7, 0.88);
+      background: rgba(4, 4, 7, 0.90);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       z-index: 100;
       padding: 14px 24px;
@@ -129,7 +129,7 @@
       z-index: 1;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 65px 24px 45px;
+      padding: 60px 24px 45px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
@@ -219,7 +219,7 @@
       gap: 7px;
     }
 
-    /* 3D Smartphone Frame */
+    /* 3D Smartphone Frame - Full View No Cut */
     .phone-container {
       position: relative;
       display: flex;
@@ -227,18 +227,17 @@
       align-items: center;
     }
     .phone-mockup {
-      width: 290px;
-      height: 590px;
+      width: 295px;
       background: #000;
       border-radius: 46px;
-      padding: 10px;
+      padding: 8px;
       box-shadow: 
         0 0 0 2px rgba(229, 169, 60, 0.45),
         0 25px 60px -15px rgba(0, 0, 0, 0.95),
         0 0 50px rgba(229, 169, 60, 0.22);
       position: relative;
       overflow: hidden;
-      transform: perspective(1000px) rotateY(-6deg) rotateX(4deg);
+      transform: perspective(1000px) rotateY(-5deg) rotateX(3deg);
       transition: transform 0.5s ease;
     }
     .phone-mockup:hover {
@@ -246,32 +245,31 @@
     }
     .phone-notch {
       position: absolute;
-      top: 18px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: 90px;
-      height: 18px;
+      width: 80px;
+      height: 16px;
       background: #000;
       border-radius: 12px;
       z-index: 10;
     }
     .phone-screen {
       width: 100%;
-      height: 100%;
-      background: linear-gradient(180deg, #150E18 0%, #040407 100%);
-      border-radius: 36px;
+      background: #000;
+      border-radius: 38px;
       overflow: hidden;
       display: flex;
-      flex-direction: column;
       position: relative;
     }
     .phone-screen img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      display: block;
+      object-fit: contain;
     }
 
-    /* Showcase Grid */
+    /* Showcase Slider Grid - Full Height Mobile Aspect Ratio */
     .showcase-section {
       position: relative;
       z-index: 1;
@@ -281,15 +279,15 @@
     }
     .showcase-slider {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 24px;
       margin-top: 30px;
     }
     .showcase-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 14px;
+      border-radius: 24px;
+      padding: 12px;
       transition: all 0.3s ease;
       display: flex;
       flex-direction: column;
@@ -298,38 +296,42 @@
     .showcase-card:hover {
       transform: translateY(-6px);
       border-color: var(--gold-light);
-      box-shadow: 0 16px 40px rgba(229, 169, 60, 0.2);
+      box-shadow: 0 16px 40px rgba(229, 169, 60, 0.22);
     }
     .phone-preview-box {
       width: 100%;
-      height: 480px;
       background: #000;
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .phone-preview-box img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
       display: block;
+      object-fit: contain;
     }
     .showcase-card h4 {
-      font-size: 16px;
+      font-size: 16.5px;
       color: var(--gold-light);
-      margin-bottom: 4px;
+      margin: 4px 6px 4px;
       font-weight: 800;
     }
     .showcase-card p {
       font-size: 12.5px;
       color: var(--text-muted);
+      margin: 0 6px 6px;
+      line-height: 1.5;
     }
 
     /* Features Grid */
     .section-title {
       text-align: center;
-      margin: 80px 0 40px;
+      margin: 80px 0 35px;
       position: relative;
       z-index: 1;
     }
@@ -500,19 +502,19 @@
       .hero {
         grid-template-columns: 1fr;
         text-align: center;
-        padding-top: 40px;
+        padding-top: 35px;
       }
       .hero p { margin: 0 auto 30px; }
       .cta-group { justify-content: center; }
       .trust-strip { justify-content: center; }
-      .phone-container { margin-top: 20px; }
+      .phone-container { margin-top: 15px; }
       .nav-links { display: none; }
     }
     @media (max-width: 600px) {
-      .hero h1 { font-size: 33px; }
+      .hero h1 { font-size: 32px; }
       .features-grid { grid-template-columns: 1fr; }
       .showcase-slider { grid-template-columns: 1fr; }
-      .why-offline { padding: 24px; margin: 40px 16px; }
+      .why-offline { padding: 22px; margin: 40px 16px; }
       .privacy-section { margin: 30px 16px; padding: 22px; }
     }
   </style>
@@ -546,7 +548,7 @@
         </div>
         <h1>Your Entire Business & Personal Ledger. Offline in Your Pocket.</h1>
         <p>
-          PocketBahi replaces cluttered paper notebooks, complex accounting software, and intrusive cloud registers. Designed in a bespoke 3D Gold Brass aesthetic with 8 commercial ledgers.
+          PocketBahi replaces cluttered paper notebooks, complex accounting software, and intrusive cloud registers. Designed in a bespoke 3D Gold Brass aesthetic with 8 dedicated commercial ledgers.
         </p>
 
         <div class="cta-group" id="download">
@@ -565,7 +567,7 @@
         </div>
       </div>
 
-      <!-- 3D Smartphone Live Mockup Frame -->
+      <!-- 3D Smartphone Live Mockup Frame (Full Height No Cropping) -->
       <div class="phone-container">
         <div class="phone-mockup">
           <div class="phone-notch"></div>
@@ -576,24 +578,24 @@
       </div>
     </section>
 
-    <!-- LIVE APP SCREENSHOTS SHOWCASE -->
+    <!-- LIVE APP SCREENSHOTS SHOWCASE (FULL HEIGHT NO-CROP CARDS) -->
     <section class="showcase-section" id="showcase">
       <div class="section-title">
         <h2>Visual App Showcase & Live Features 📱</h2>
-        <p>A peek inside India's most luxurious 3D Gold Brass digital ledger suite</p>
+        <p>A complete peek inside India's most luxurious 3D Gold Brass digital ledger suite</p>
       </div>
 
       <div class="showcase-slider">
-        <!-- 1. Shop, Galla & Invoicing -->
+        <!-- Card 1: Shop, Galla & Invoicing -->
         <div class="showcase-card">
           <div class="phone-preview-box">
-            <img src="screen2.png.jpg" alt="Shop & Cash Drawer" onerror="this.src='screen2.png';">
+            <img src="screen2.png.jpg" alt="Store & Cash Drawer" onerror="this.src='screen2.png';">
           </div>
           <h4>Store & Cash Drawer (गल्ला)</h4>
           <p>Real-time cash in hand, QR/online bank sales, stock, and sequential billing.</p>
         </div>
 
-        <!-- 2. Customer Ledger / Udhar -->
+        <!-- Card 2: Customer Ledger / Udhar -->
         <div class="showcase-card">
           <div class="phone-preview-box">
             <img src="screen3.png.jpg" alt="Customer Ledger & Udhar" onerror="this.src='screen3.png';">
@@ -602,7 +604,7 @@
           <p>Instant 'You\'ll Get' vs 'You\'ll Give' debit-credit ledger with interest calculation.</p>
         </div>
 
-        <!-- 3. Household Budget -->
+        <!-- Card 3: Household Budget -->
         <div class="showcase-card">
           <div class="phone-preview-box">
             <img src="screen4.png.jpg" alt="Household Budget & Analytics" onerror="this.src='screen4.png';">
@@ -611,7 +613,7 @@
           <p>Category expense donut chart, family savings ratio, and 6-month visual trends.</p>
         </div>
 
-        <!-- 4. Milk Dairy Ledger -->
+        <!-- Card 4: Milk Dairy Ledger -->
         <div class="showcase-card">
           <div class="phone-preview-box">
             <img src="screen5.png.jpg" alt="Milk Dairy Ledger" onerror="this.src='screen5.png';">
@@ -620,13 +622,31 @@
           <p>Morning/evening shifts, automated FAT/SNF rate formula, and instant receipt sharing.</p>
         </div>
 
-        <!-- 5. Krishi Bahi -->
+        <!-- Card 5: Krishi Bahi -->
         <div class="showcase-card">
           <div class="phone-preview-box">
             <img src="screen6.png.jpg" alt="Krishi Farm Ledger" onerror="this.src='screen6.png';">
           </div>
           <h4>Krishi Bahi (कृषि खाता)</h4>
           <p>Harvest input costs (seeds, fertilizer, labor) vs mandi yield sales to track true profit.</p>
+        </div>
+
+        <!-- Card 6: Shagun Bahi / Vyavahar -->
+        <div class="showcase-card">
+          <div class="phone-preview-box">
+            <img src="screen7.png.jpg" alt="Shagun Vyavahar Ledger" onerror="this.src='screen7.png';">
+          </div>
+          <h4>Shagun Bahi (मांगलिक व्यवहार)</h4>
+          <p>Authentic red-book ledger for wedding gift records and family counter-checks.</p>
+        </div>
+
+        <!-- Card 7: Milk Register Panna View -->
+        <div class="showcase-card">
+          <div class="phone-preview-box">
+            <img src="screen8.png.jpg" alt="Dairy Table View" onerror="this.src='screen8.png';">
+          </div>
+          <h4>Milk Table Register View</h4>
+          <p>Authentic physical dairy table sheet layout with morning and evening date-wise tracking.</p>
         </div>
       </div>
     </section>
